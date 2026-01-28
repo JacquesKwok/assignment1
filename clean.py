@@ -13,3 +13,15 @@ def clean(input_file1, input_file2):
     df_cleaned = df_cleaned[~df_cleaned['job'].str.contains('insurance', case=False, na=False)]
 
     return df_cleaned
+
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('input1', help='Data file (CSV)')
+    parser.add_argument('input2', help='Data file (CSV)')
+    parser.add_argument('output', help='Cleaned data file (CSV)')
+    args = parser.parse_args()
+
+    cleaned = clean(args.input1,args.input2)
+    cleaned.to_csv(args.output, index=False)
